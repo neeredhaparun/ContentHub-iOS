@@ -36,7 +36,7 @@ final class KeychainManager {
         var newQuery = query
         newQuery[kSecValueData as String] = data
 
-        let addStatus = SecItemAdd(newQuery as CFDictionary, nil)
+        _ = SecItemAdd(newQuery as CFDictionary, nil)
 
     }
 
@@ -76,3 +76,4 @@ final class KeychainManager {
         SecItemDelete(query as CFDictionary)
     }
 }
+

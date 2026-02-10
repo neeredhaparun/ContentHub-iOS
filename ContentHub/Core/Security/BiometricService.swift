@@ -8,12 +8,12 @@
 import LocalAuthentication
 
 final class BiometricService {
-
+    
     func authenticate(completion: @escaping (Bool, Error?) -> Void) {
 
         let context = LAContext()
         var error: NSError?
-
+        
         if context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) {
             context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock ContentHub") { success, authError in
                 DispatchQueue.main.async {
